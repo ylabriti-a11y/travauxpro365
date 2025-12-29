@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TravauxPro 365 - Accompagnement quotidien pour tous vos travaux de rénovation. Artisans qualifiés, devis gratuit sous 24h, suivi 365 jours/an. Plus de 30% d'économies.">
+    <meta name="keywords" content="travaux, rénovation, artisans, courtage travaux, devis gratuit, rénovation maison, travauxpro365">
+    <title>TravauxPro 365 - Rénovation & Travaux | Accompagnement 365 jours/an</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            color: #1e293b;
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+        }
+
+        .logo {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+        }
+        
+        .logo svg {
+            width: 45px;
+            height: 45px;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+        
+        .logo-text-main {
+            font-size: 1.3rem;
+            color: #0f172a;
+        }
+        
+        .logo-text-sub {
+            font-size: 1.1rem;
+            color: #f97316;
+            font-weight: 900;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f97316;
+        }
+
+        .nav-links a::after {
+            display: none;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 0%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+            color: #60a5fa;
+            font-weight: 600;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .cta-button {
+            background: #f97316;
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 8px 24px rgba(249, 115, 22, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(249, 115, 22, 0.5);
+            background: #fb923c;
+        }
+
+        .cta-button-secondary {
+            background: transparent;
+            border: 2px solid white;
+            box-shadow: none;
+        }
+
+        .cta-button-secondary:hover {
+            background: white;
+            color: #1e293b;
+        }
+
+        section {
+            padding: 8rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-family: 'Archivo', sans-serif;
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin: -5rem auto 0;
+            max-width: 1400px;
+            padding: 0 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-card {
+            background: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(59, 130, 246, 0.2);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        #projets {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #64748b;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .filter-btn:hover {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border-color: transparent;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            position: relative;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+        }
+
+        .project-image-wrapper {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .project-images {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .project-images img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.6s ease, transform 0.5s ease;
+        }
+
+        .project-images img.active {
+            opacity: 1;
+        }
+
+        .project-card:hover .project-images img.active {
+            transform: scale(1.1);
+        }
+
+        .project-nav {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.6rem;
+            z-index: 3;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-dot.active {
+            background: white;
+            width: 25px;
+            border-radius: 5px;
+        }
+
+        .project-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .project-location {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-description {
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .project-price {
+            color: #3b82f6;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        footer {
+            background: #0f172a;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 3rem;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 5rem 2rem;
+            }
+
+            .stats {
+                margin-top: 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#accueil" class="logo">
+                <svg width="45" height="45" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Hexagone avec 365 -->
+                    <g transform="translate(40, 40)">
+                        <polygon points="0,-35 30.31,-17.5 30.31,17.5 0,35 -30.31,17.5 -30.31,-17.5" 
+                                 fill="none" stroke="#f97316" stroke-width="4"/>
+                        <polygon points="0,-28 24.25,-14 24.25,14 0,28 -24.25,14 -24.25,-14" 
+                                 fill="#f97316"/>
+                        <!-- Points aux coins -->
+                        <circle cx="0" cy="-35" r="3" fill="#0f172a"/>
+                        <circle cx="30.31" cy="-17.5" r="3" fill="#0f172a"/>
+                        <circle cx="30.31" cy="17.5" r="3" fill="#0f172a"/>
+                        <circle cx="0" cy="35" r="3" fill="#0f172a"/>
+                        <circle cx="-30.31" cy="17.5" r="3" fill="#0f172a"/>
+                        <circle cx="-30.31" cy="-17.5" r="3" fill="#0f172a"/>
+                        <!-- 365 -->
+                        <text x="0" y="8" font-family="Arial, sans-serif" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">365</text>
+                    </g>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-text-main">TRAVAUX</span>
+                    <span class="logo-text-sub">PRO 365</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#projets">Réalisations</a></li>
+                <li><a href="#avis">Avis clients</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <h1>Vos Travaux de Rénovation en Toute Sérénité</h1>
+            <p>Réseau d'artisans qualifiés et vérifiés, devis gratuit sous 24h et accompagnement personnalisé de A à Z. Confiez-nous votre projet et réalisez plus de 30% d'économies.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="cta-button">📋 Demander un Devis</a>
+                <a href="#contact" class="cta-button cta-button-secondary" onclick="document.querySelector('select[required]').scrollIntoView({behavior: 'smooth', block: 'center'})">📅 Programmer un Rappel</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-number">3 000+</div>
+            <div class="stat-label">Projets accompagnés</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Artisans partenaires</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">61%</div>
+            <div class="stat-label">Économies moyennes</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Satisfaction client</div>
+        </div>
+    </section>
+
+    <section id="projets">
+        <h2>Nos Dernières Réalisations</h2>
+        <p class="section-subtitle">Découvrez nos projets par catégorie, ville et coût de main d'œuvre (hors matériaux)</p>
+        
+        <div class="category-filter">
+            <button class="filter-btn active" data-category="all">Tous</button>
+            <button class="filter-btn" data-category="renovation">Rénovation</button>
+            <button class="filter-btn" data-category="extension">Extension</button>
+            <button class="filter-btn" data-category="cuisine">Cuisine</button>
+            <button class="filter-btn" data-category="sdb">Salle de bain</button>
+            <button class="filter-btn" data-category="combles">Combles</button>
+            <button class="filter-btn" data-category="facade">Façade</button>
+            <button class="filter-btn" data-category="peinture">Peinture</button>
+            <button class="filter-btn" data-category="isolation">Isolation</button>
+            <button class="filter-btn" data-category="electricite">Électricité</button>
+            <button class="filter-btn" data-category="plomberie">Plomberie</button>
+        </div>
+        
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <button class="filter-btn" onclick="sortByPrice('asc')" style="margin: 0 0.5rem;">Prix croissant ⬆️</button>
+            <button class="filter-btn" onclick="sortByPrice('desc')" style="margin: 0 0.5rem;">Prix décroissant ⬇️</button>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Projet 1 - SDB 8 500€ -->
+            <div class="project-card" data-category="sdb" data-price="8500">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Salle de Bain</span>
+                    <span class="before-after-label before-label" id="label-sdb">AVANT</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80" alt="Avant" class="active" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" alt="Après" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=800&q=80" alt="Avant 2" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80" alt="Après 2" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=800&q=80" alt="Avant 3" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1564540574859-0dfb1f315c8e?w=800&q=80" alt="Après 3" data-label="apres">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Salle de Bain Premium</h3>
+                    <p class="project-location">📍 Boulogne-Billancourt, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Rénovation complète avec douche italienne, carrelage effet marbre, double vasque et robinetterie design chromée.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 5 900€ (41%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">12m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">3 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">8 500€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 14 400€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 2 - Cuisine 4 200€ -->
+            <div class="project-card" data-category="cuisine" data-price="4200">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Cuisine</span>
+                    <span class="before-after-label before-label" id="label-cuisine">AVANT</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=800&q=80" alt="Avant" class="active" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&q=80" alt="Après" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=800&q=80" alt="Avant 2" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&q=80" alt="Après 2" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80" alt="Avant 3" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=800&q=80" alt="Après 3" data-label="apres">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Cuisine Design Sur-Mesure</h3>
+                    <p class="project-location">📍 Neuilly-sur-Seine, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Cuisine haut de gamme avec îlot central, plan de travail en quartz, électroménager premium et éclairage LED intégré.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 8 300€ (66%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">18m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">4 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">4 200€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 12 500€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 3 - Terrasse 8 000€ -->
+            <div class="project-card" data-category="extension" data-price="8000">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Aménagement Extérieur</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" alt="Terrasse" class="active">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800&q=80" alt="Terrasse 2">
+                        <img src="https://images.unsplash.com/photo-1600047509782-20d39509f26d?w=800&q=80" alt="Terrasse 3">
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80" alt="Terrasse 4">
+                        <img src="https://images.unsplash.com/photo-1592595896551-12b371d546d5?w=800&q=80" alt="Terrasse 5">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Terrasse 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Terrasse & Jardin Moderne</h3>
+                    <p class="project-location">📍 Rueil-Malmaison, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Terrasse bois exotique 40m², pergola bioclimatique, éclairage LED intégré et aménagement paysager complet.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 12 400€ (61%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">40m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">5 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">8 000€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 20 400€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 4 - Extension 10 500€ -->
+            <div class="project-card" data-category="extension" data-price="10500">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Extension</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Extension" class="active">
+                        <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=800&q=80" alt="Extension 2">
+                        <img src="https://images.unsplash.com/photo-1600566752229-250ed79470c6?w=800&q=80" alt="Extension 3">
+                        <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80" alt="Extension 4">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" alt="Extension 5">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" alt="Extension 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Véranda Contemporaine</h3>
+                    <p class="project-location">📍 Versailles, Yvelines (78)</p>
+                    <p class="project-description">Extension de 25m² avec véranda moderne, toiture vitrée, menuiseries aluminium et chauffage au sol pour un confort optimal.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 16 400€ (61%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">25m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">6 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">10 500€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 26 900€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 5 - Combles 13 750€ -->
+            <div class="project-card" data-category="combles" data-price="13750">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Aménagement Combles</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80" alt="Combles" class="active">
+                        <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=800&q=80" alt="Combles 2">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80" alt="Combles 3">
+                        <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&q=80" alt="Combles 4">
+                        <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=800&q=80" alt="Combles 5">
+                        <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=800&q=80" alt="Combles 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Suite Parentale Sous Combles</h3>
+                    <p class="project-location">📍 Saint-Cloud, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Création de 35m² habitables avec velux, isolation thermique renforcée, suite parentale avec dressing et salle d'eau.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 21 450€ (61%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">35m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">10 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">13 750€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 35 200€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 6 - Rénovation 16 250€ -->
+            <div class="project-card" data-category="renovation" data-price="16250">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Rénovation Complète</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Rénovation" class="active">
+                        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?w=800&q=80" alt="Rénovation 2">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" alt="Rénovation 3">
+                        <img src="https://images.unsplash.com/photo-1615874694520-474822394e73?w=800&q=80" alt="Rénovation 4">
+                        <img src="https://images.unsplash.com/photo-1600607687644-aac4c3eac64f?w=800&q=80" alt="Rénovation 5">
+                        <img src="https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=800&q=80" alt="Rénovation 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Rénovation Loft Industriel</h3>
+                    <p class="project-location">📍 Paris 11ème, Île-de-France</p>
+                    <p class="project-description">Transformation complète d'un ancien atelier en loft moderne de 85m² : verrière d'atelier, cuisine ouverte design, sol béton ciré et mezzanine métallique.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 25 350€ (61%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">85m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">8 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">16 250€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 41 600€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 7 - Façade -->
+            <div class="project-card" data-category="facade" data-price="18500">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Ravalement Façade</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600585152915-d208bec867a1?w=800&q=80" alt="Façade" class="active">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80" alt="Façade 2">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" alt="Façade 3">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80" alt="Façade 4">
+                        <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=800&q=80" alt="Façade 5">
+                        <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=800&q=80" alt="Façade 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Ravalement de Façade</h3>
+                    <p class="project-location">📍 Suresnes, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Ravalement complet d'immeuble, nettoyage haute pression, réfection des joints et peinture minérale de finition.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 8 200€ (31%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">180m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">4 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">18 500€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 26 700€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 8 - Peinture -->
+            <div class="project-card" data-category="peinture" data-price="5800">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Peinture Intérieure</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80" alt="Peinture" class="active">
+                        <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&q=80" alt="Peinture 2">
+                        <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=800&q=80" alt="Peinture 3">
+                        <img src="https://images.unsplash.com/photo-1604709177225-055f99402ea3?w=800&q=80" alt="Peinture 4">
+                        <img src="https://images.unsplash.com/photo-1598300188992-c1f41e0a2b99?w=800&q=80" alt="Peinture 5">
+                        <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24?w=800&q=80" alt="Peinture 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Peinture Complète Appartement</h3>
+                    <p class="project-location">📍 Issy-les-Moulineaux, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Peinture complète d'un appartement 3 pièces, murs et plafonds, préparation des surfaces et finition soignée.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 2 600€ (31%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">65m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">1 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">5 800€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 8 400€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 9 - Isolation -->
+            <div class="project-card" data-category="isolation" data-price="11200">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Isolation Thermique</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&q=80" alt="Isolation" class="active">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80" alt="Isolation 2">
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80" alt="Isolation 3">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Isolation 4">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Isolation 5">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80" alt="Isolation 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Isolation Combles & Murs</h3>
+                    <p class="project-location">📍 Meudon, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Isolation thermique des combles perdus et des murs par l'intérieur, laine de roche haute performance.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 5 100€ (31%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">95m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">2 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">11 200€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 16 300€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 10 - Électricité -->
+            <div class="project-card" data-category="electricite" data-price="7500">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Électricité</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1621905252472-64e1f43e7b98?w=800&q=80" alt="Électricité" class="active">
+                        <img src="https://images.unsplash.com/photo-1473188588951-666fce8e7c68?w=800&q=80" alt="Électricité 2">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Électricité 3">
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80" alt="Électricité 4">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80" alt="Électricité 5">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Électricité 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Mise aux Normes Électriques</h3>
+                    <p class="project-location">📍 Clamart, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Rénovation électrique complète, nouveau tableau, prises aux normes, éclairage LED et certification Consuel.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 3 400€ (31%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">70m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">2 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">7 500€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 10 900€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 11 - Plomberie 8 900€ -->
+            <div class="project-card" data-category="plomberie" data-price="8900">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Plomberie & Chauffage</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=800&q=80" alt="Plomberie" class="active">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80" alt="Plomberie 2">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&q=80" alt="Plomberie 3">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80" alt="Plomberie 4">
+                        <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=800&q=80" alt="Plomberie 5">
+                        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80" alt="Plomberie 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Rénovation Plomberie Complète</h3>
+                    <p class="project-location">📍 Courbevoie, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Remplacement canalisation eau froide/chaude, installation chaudière gaz condensation et radiateurs modernes.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 4 050€ (31%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">75m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">3 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">8 900€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 12 950€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 12 - Vincennes -->
+            <div class="project-card" data-category="renovation" data-price="9500">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Rénovation</span>
+                    <span class="before-after-label before-label" id="label-vincennes">AVANT</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1604709177225-055f99402ea3?w=800&q=80" alt="Avant" class="active" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Après" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1598300188992-c1f41e0a2b99?w=800&q=80" alt="Avant 2" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" alt="Après 2" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24?w=800&q=80" alt="Avant 3" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?w=800&q=80" alt="Après 3" data-label="apres">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Appartement 3 Pièces Moderne</h3>
+                    <p class="project-location">📍 Vincennes, Val-de-Marne (94)</p>
+                    <p class="project-description">Rénovation complète d'un T3 : parquet massif, peinture, électricité, nouvelle cuisine équipée et salle de bain contemporaine.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 14 800€ (61%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">65m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">6 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">9 500€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 24 300€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 13 - Noisy-le-Grand -->
+            <div class="project-card" data-category="cuisine" data-price="5200">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Cuisine</span>
+                    <span class="before-after-label before-label" id="label-noisy">AVANT</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=800&q=80" alt="Avant" class="active" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&q=80" alt="Après" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=800&q=80" alt="Avant 2" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80" alt="Après 2" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=800&q=80" alt="Avant 3" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&q=80" alt="Après 3" data-label="apres">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Cuisine Ouverte Contemporaine</h3>
+                    <p class="project-location">📍 Noisy-le-Grand, Seine-Saint-Denis (93)</p>
+                    <p class="project-description">Transformation cuisine fermée en espace ouvert, mobilier moderne laqué blanc, plan de travail composite et crédence carrelage métro.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 8 100€ (61%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">15m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">3 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">5 200€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 13 300€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 14 - Créteil -->
+            <div class="project-card" data-category="sdb" data-price="7200">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Salle de Bain</span>
+                    <span class="before-after-label before-label" id="label-creteil">AVANT</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=800&q=80" alt="Avant" class="active" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" alt="Après" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80" alt="Avant 2" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80" alt="Après 2" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=800&q=80" alt="Avant 3" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1564540574859-0dfb1f315c8e?w=800&q=80" alt="Après 3" data-label="apres">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Salle de Bain Zen & Moderne</h3>
+                    <p class="project-location">📍 Créteil, Val-de-Marne (94)</p>
+                    <p class="project-description">Salle de bain esprit spa avec douche italienne XXL, meuble suspendu double vasque, carrelage grand format et éclairage LED.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 5 300€ (42%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">9m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">2 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">7 200€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 12 500€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 15 - Maisons-Alfort -->
+            <div class="project-card" data-category="extension" data-price="12800">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Extension</span>
+                    <span class="before-after-label before-label" id="label-maisons">AVANT</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600566752229-250ed79470c6?w=800&q=80" alt="Avant" class="active" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Après" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80" alt="Avant 2" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=800&q=80" alt="Après 2" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" alt="Avant 3" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" alt="Après 3" data-label="apres">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Extension Bois Moderne</h3>
+                    <p class="project-location">📍 Maisons-Alfort, Val-de-Marne (94)</p>
+                    <p class="project-description">Extension ossature bois 30m² avec grandes baies vitrées, toiture plate végétalisée et isolation haute performance RT2020.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 19 950€ (61%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">30m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">7 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">12 800€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 32 750€</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 16 - Saint-Mandé -->
+            <div class="project-card" data-category="peinture" data-price="3200">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Peinture</span>
+                    <span class="before-after-label before-label" id="label-stmande">AVANT</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1598300188992-c1f41e0a2b99?w=800&q=80" alt="Avant" class="active" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80" alt="Après" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1604709177225-055f99402ea3?w=800&q=80" alt="Avant 2" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=800&q=80" alt="Après 2" data-label="apres">
+                        <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24?w=800&q=80" alt="Avant 3" data-label="avant">
+                        <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=800&q=80" alt="Après 3" data-label="apres">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Peinture Décorative Studio</h3>
+                    <p class="project-location">📍 Saint-Mandé, Val-de-Marne (94)</p>
+                    <p class="project-description">Rafraîchissement complet studio 40m² : peinture murs et plafonds, enduits de lissage, finition mate veloutée et moulures blanches.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 4 150€ (56%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">40m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">1 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">3 200€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 7 350€</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div class="project-card" data-category="plomberie" data-price="8900">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Plomberie & Chauffage</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=800&q=80" alt="Plomberie" class="active">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80" alt="Plomberie 2">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&q=80" alt="Plomberie 3">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80" alt="Plomberie 4">
+                        <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=800&q=80" alt="Plomberie 5">
+                        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80" alt="Plomberie 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Rénovation Plomberie Complète</h3>
+                    <p class="project-location">📍 Courbevoie, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Remplacement canalisation eau froide/chaude, installation chaudière gaz condensation et radiateurs modernes.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 4 050€ (31%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">75m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">3 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">8 900€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 12 950€</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div class="project-card" data-category="renovation" data-price="32500">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Rénovation Complète</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Rénovation" class="active">
+                        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?w=800&q=80" alt="Rénovation 2">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" alt="Rénovation 3">
+                        <img src="https://images.unsplash.com/photo-1615874694520-474822394e73?w=800&q=80" alt="Rénovation 4">
+                        <img src="https://images.unsplash.com/photo-1600607687644-aac4c3eac64f?w=800&q=80" alt="Rénovation 5">
+                        <img src="https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=800&q=80" alt="Rénovation 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Appartement Haussmannien</h3>
+                    <p class="project-location">📍 Paris 15ème, Île-de-France</p>
+                    <p class="project-description">Rénovation totale d'un appartement de 85m² avec réaménagement complet des espaces, cuisine ouverte, parquet massif et moulures restaurées.</p>
+                    <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.8rem; border-radius: 10px; text-align: center; margin-bottom: 1rem; font-weight: 600;">
+                        💰 Économie TravauxPro : 14 750€ (31%)
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">85m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">8 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">32 500€</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.85rem;">
+                        <span style="text-decoration: line-through;">Prix marché : 47 250€</span>
+                    </div>
+                </div>
+            </div>
+                <div class="project-image-wrapper">
+                    <span class="project-category">Rénovation Complète</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Rénovation" class="active">
+                        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?w=800&q=80" alt="Rénovation 2">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" alt="Rénovation 3">
+                        <img src="https://images.unsplash.com/photo-1615874694520-474822394e73?w=800&q=80" alt="Rénovation 4">
+                        <img src="https://images.unsplash.com/photo-1600607687644-aac4c3eac64f?w=800&q=80" alt="Rénovation 5">
+                        <img src="https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=800&q=80" alt="Rénovation 6">
+                    </div>
+                    <div class="project-nav">
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" alt="Terrasse" class="active">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800&q=80" alt="Terrasse 2">
+                        <img src="https://images.unsplash.com/photo-1600047509782-20d39509f26d?w=800&q=80" alt="Terrasse 3">
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80" alt="Terrasse 4">
+                        <img src="https://images.unsplash.com/photo-1592595896551-12b371d546d5?w=800&q=80" alt="Terrasse 5">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Terrasse 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Appartement Haussmannien</h3>
+                    <p class="project-location">📍 Paris 15ème, Île-de-France</p>
+                    <p class="project-description">Rénovation totale d'un appartement de 85m² avec réaménagement complet des espaces, cuisine ouverte, parquet massif et moulures restaurées.</p>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">85m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">8 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Budget</div>
+                            <div class="detail-value project-price">65 000€</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 2 -->
+            <div class="project-card" data-category="extension">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Extension</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Extension" class="active">
+                        <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=800&q=80" alt="Extension 2">
+                        <img src="https://images.unsplash.com/photo-1600566752229-250ed79470c6?w=800&q=80" alt="Extension 3">
+                        <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=80" alt="Extension 4">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" alt="Extension 5">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" alt="Extension 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Véranda Contemporaine</h3>
+                    <p class="project-location">📍 Versailles, Yvelines (78)</p>
+                    <p class="project-description">Extension de 25m² avec véranda moderne, toiture vitrée, menuiseries aluminium et chauffage au sol pour un confort optimal.</p>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">25m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">6 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Budget</div>
+                            <div class="detail-value project-price">42 000€</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 3 -->
+            <div class="project-card" data-category="cuisine">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Cuisine</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&q=80" alt="Cuisine" class="active">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&q=80" alt="Cuisine 2">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80" alt="Cuisine 3">
+                        <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=800&q=80" alt="Cuisine 4">
+                        <img src="https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=800&q=80" alt="Cuisine 5">
+                        <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=800&q=80" alt="Cuisine 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Cuisine Design Sur-Mesure</h3>
+                    <p class="project-location">📍 Neuilly-sur-Seine, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Cuisine haut de gamme avec îlot central, plan de travail en quartz, électroménager premium et éclairage LED intégré.</p>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">18m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">4 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Budget</div>
+                            <div class="detail-value project-price">28 000€</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 4 -->
+            <div class="project-card" data-category="sdb">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Salle de Bain</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80" alt="SDB" class="active">
+                        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80" alt="SDB 2">
+                        <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=800&q=80" alt="SDB 3">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80" alt="SDB 4">
+                        <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=800&q=80" alt="SDB 5">
+                        <img src="https://images.unsplash.com/photo-1564540574859-0dfb1f315c8e?w=800&q=80" alt="SDB 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Salle de Bain Premium</h3>
+                    <p class="project-location">📍 Boulogne-Billancourt, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Rénovation complète avec douche italienne, carrelage effet marbre, double vasque et robinetterie design chromée.</p>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">12m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">3 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Budget</div>
+                            <div class="detail-value project-price">18 500€</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 5 -->
+            <div class="project-card" data-category="combles">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Aménagement Combles</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80" alt="Combles" class="active">
+                        <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=800&q=80" alt="Combles 2">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80" alt="Combles 3">
+                        <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&q=80" alt="Combles 4">
+                        <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=800&q=80" alt="Combles 5">
+                        <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=800&q=80" alt="Combles 6">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Suite Parentale Sous Combles</h3>
+                    <p class="project-location">📍 Saint-Cloud, Hauts-de-Seine (92)</p>
+                    <p class="project-description">Création de 35m² habitables avec velux, isolation thermique renforcée, suite parentale avec dressing et salle d'eau.</p>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">35m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">10 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Budget</div>
+                            <div class="detail-value project-price">55 000€</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 6 -->
+            <div class="project-card" data-category="extension">
+                <div class="project-image-wrapper">
+                    <span class="project-category">Aménagement Extérieur</span>
+                    <div class="project-images">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" alt="Terrasse" class="active">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800&q=80" alt="Terrasse 2">
+                        <img src="https://images.unsplash.com/photo-1600047509782-20d39509f26d?w=800&q=80" alt="Terrasse 3">
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80" alt="Terrasse 4">
+                    </div>
+                    <div class="project-nav">
+                        <button class="nav-dot active"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                        <button class="nav-dot"></button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Terrasse et Aménagement Extérieur</h3>
+                    <p class="project-location">📍 Saint-Germain-en-Laye, Yvelines (78)</p>
+                    <p class="project-description">Création d'une terrasse bois composite de 40m² avec éclairage intégré, plantation et aménagement paysager complet.</p>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Surface</div>
+                            <div class="detail-value">40m²</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Durée</div>
+                            <div class="detail-value">5 sem.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Main d'œuvre</div>
+                            <div class="detail-value project-price">8 000€</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog / Articles Section -->
+    <section id="blog" style="background: #f8fafc; padding: 6rem 3rem;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <span style="display: inline-block; background: rgba(249, 115, 22, 0.1); color: #f97316; padding: 0.5rem 1.2rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 1rem;">Conseils & Astuces</span>
+                <h2 style="font-family: 'Archivo', sans-serif; font-size: 3.2rem; font-weight: 900; color: #0f172a; margin-bottom: 1rem; letter-spacing: -1px;">Guides Pratiques pour Vos Travaux</h2>
+                <p style="font-size: 1.2rem; color: #64748b; max-width: 700px; margin: 0 auto;">Découvrez nos articles pour vous aider à prendre les bonnes décisions et optimiser votre budget rénovation</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem;">
+                
+                <!-- Article 1 -->
+                <article style="background: white; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(15, 23, 42, 0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <div style="position: relative; height: 220px; overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=800&q=80" alt="Budget rénovation" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span style="position: absolute; top: 1rem; left: 1rem; background: #f97316; color: white; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">💰 Budget</span>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h3 style="font-family: 'Archivo', sans-serif; font-size: 1.4rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem; line-height: 1.3;">Comment Estimer le Coût de Votre Rénovation ?</h3>
+                        <p style="color: #64748b; line-height: 1.7; margin-bottom: 1.5rem; font-size: 0.95rem;">Découvrez les prix moyens au m² pour chaque type de travaux et les facteurs qui influencent votre budget. Guide complet avec exemples concrets.</p>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 0.85rem;">⏱️ 5 min de lecture</span>
+                            <a href="#" style="color: #f97316; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: gap 0.3s;" onmouseover="this.style.gap='0.8rem'" onmouseout="this.style.gap='0.5rem'">
+                                Lire l'article <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article style="background: white; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(15, 23, 42, 0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <div style="position: relative; height: 220px; overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=80" alt="Aides financières" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span style="position: absolute; top: 1rem; left: 1rem; background: #10b981; color: white; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">🎁 Aides</span>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h3 style="font-family: 'Archivo', sans-serif; font-size: 1.4rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem; line-height: 1.3;">Toutes les Aides pour Financer Vos Travaux en 2024</h3>
+                        <p style="color: #64748b; line-height: 1.7; margin-bottom: 1.5rem; font-size: 0.95rem;">MaPrimeRénov', éco-PTZ, aides de l'ANAH... Découvrez toutes les subventions disponibles et comment en bénéficier simplement.</p>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 0.85rem;">⏱️ 7 min de lecture</span>
+                            <a href="#" style="color: #f97316; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: gap 0.3s;" onmouseover="this.style.gap='0.8rem'" onmouseout="this.style.gap='0.5rem'">
+                                Lire l'article <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article style="background: white; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(15, 23, 42, 0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <div style="position: relative; height: 220px; overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" alt="Choisir artisan" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span style="position: absolute; top: 1rem; left: 1rem; background: #3b82f6; color: white; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">✓ Conseils</span>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h3 style="font-family: 'Archivo', sans-serif; font-size: 1.4rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem; line-height: 1.3;">10 Questions à Poser Avant de Choisir Votre Artisan</h3>
+                        <p style="color: #64748b; line-height: 1.7; margin-bottom: 1.5rem; font-size: 0.95rem;">Les critères essentiels pour sélectionner un professionnel de confiance : assurances, références, devis détaillé et garanties.</p>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 0.85rem;">⏱️ 6 min de lecture</span>
+                            <a href="#" style="color: #f97316; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: gap 0.3s;" onmouseover="this.style.gap='0.8rem'" onmouseout="this.style.gap='0.5rem'">
+                                Lire l'article <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 4 -->
+                <article style="background: white; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(15, 23, 42, 0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <div style="position: relative; height: 220px; overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" alt="Cuisine rénovation" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span style="position: absolute; top: 1rem; left: 1rem; background: #f97316; color: white; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">🏠 Projet</span>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h3 style="font-family: 'Archivo', sans-serif; font-size: 1.4rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem; line-height: 1.3;">Rénovation de Cuisine : Le Guide Complet 2024</h3>
+                        <p style="color: #64748b; line-height: 1.7; margin-bottom: 1.5rem; font-size: 0.95rem;">De la conception à l'installation : budget, délais, choix des matériaux et erreurs à éviter pour réussir votre projet de cuisine.</p>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 0.85rem;">⏱️ 10 min de lecture</span>
+                            <a href="#" style="color: #f97316; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: gap 0.3s;" onmouseover="this.style.gap='0.8rem'" onmouseout="this.style.gap='0.5rem'">
+                                Lire l'article <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 5 -->
+                <article style="background: white; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(15, 23, 42, 0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <div style="position: relative; height: 220px; overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800&q=80" alt="Isolation" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span style="position: absolute; top: 1rem; left: 1rem; background: #10b981; color: white; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">🌡️ Énergie</span>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h3 style="font-family: 'Archivo', sans-serif; font-size: 1.4rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem; line-height: 1.3;">Isolation Thermique : Par Où Commencer ?</h3>
+                        <p style="color: #64748b; line-height: 1.7; margin-bottom: 1.5rem; font-size: 0.95rem;">Combles, murs, fenêtres... Priorisez vos travaux d'isolation pour un maximum d'économies d'énergie. Guide avec ROI par type de travaux.</p>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 0.85rem;">⏱️ 8 min de lecture</span>
+                            <a href="#" style="color: #f97316; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: gap 0.3s;" onmouseover="this.style.gap='0.8rem'" onmouseout="this.style.gap='0.5rem'">
+                                Lire l'article <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 6 -->
+                <article style="background: white; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(15, 23, 42, 0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <div style="position: relative; height: 220px; overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80" alt="Planning travaux" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span style="position: absolute; top: 1rem; left: 1rem; background: #8b5cf6; color: white; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">📋 Planning</span>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h3 style="font-family: 'Archivo', sans-serif; font-size: 1.4rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem; line-height: 1.3;">Calendrier de Travaux : Les Meilleures Périodes</h3>
+                        <p style="color: #64748b; line-height: 1.7; margin-bottom: 1.5rem; font-size: 0.95rem;">Quand démarrer vos travaux pour optimiser délais et tarifs ? Découvrez les périodes idéales selon le type de rénovation.</p>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 0.85rem;">⏱️ 4 min de lecture</span>
+                            <a href="#" style="color: #f97316; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: gap 0.3s;" onmouseover="this.style.gap='0.8rem'" onmouseout="this.style.gap='0.5rem'">
+                                Lire l'article <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- CTA pour voir tous les articles -->
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" style="display: inline-flex; align-items: center; gap: 0.8rem; background: #f97316; color: white; padding: 1.2rem 2.5rem; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 1.1rem; transition: all 0.3s; box-shadow: 0 8px 24px rgba(249, 115, 22, 0.4);" onmouseover="this.style.background='#fb923c'; this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 32px rgba(249, 115, 22, 0.5)'" onmouseout="this.style.background='#f97316'; this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 24px rgba(249, 115, 22, 0.4)'">
+                    Voir tous nos articles
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 6rem 3rem; color: white;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <span style="display: inline-block; background: rgba(249, 115, 22, 0.2); color: #fb923c; padding: 0.5rem 1.2rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 1rem;">Contactez-Nous</span>
+                <h2 style="font-family: 'Archivo', sans-serif; font-size: 3.2rem; font-weight: 900; color: white; margin-bottom: 1rem; letter-spacing: -1px;">Démarrons Votre Projet Ensemble</h2>
+                <p style="font-size: 1.2rem; color: rgba(255,255,255,0.8); max-width: 700px; margin: 0 auto;">Un conseiller vous rappelle • Gratuit et sans engagement</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem; max-width: 700px; margin-left: auto; margin-right: auto; margin-bottom: 4rem;">
+
+                <!-- Email -->
+                <div style="background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); text-align: center; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-8px)'; this.style.background='rgba(249, 115, 22, 0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255, 255, 255, 0.08)'">
+                    <div style="background: rgba(249, 115, 22, 0.2); color: #f97316; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.5rem;">✉️</div>
+                    <h3 style="font-family: 'Archivo', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem;">Écrivez-nous</h3>
+                    <a href="mailto:ylabriti@gmail.com" style="color: #fb923c; text-decoration: none; font-size: 1.2rem; font-weight: 600; display: block; margin-bottom: 0.5rem; word-break: break-all; transition: color 0.3s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#fb923c'">ylabriti@gmail.com</a>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin: 0;">Réponse sous 2h en journée</p>
+                </div>
+
+                <!-- Localisation -->
+                <div style="background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); text-align: center; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-8px)'; this.style.background='rgba(249, 115, 22, 0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255, 255, 255, 0.08)'">
+                    <div style="background: rgba(249, 115, 22, 0.2); color: #f97316; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.5rem;">📍</div>
+                    <h3 style="font-family: 'Archivo', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem;">Zone d'intervention</h3>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem;">Île-de-France</p>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin: 0;">Paris • 92 • 93 • 94 • 95 • 77 • 78 • 91</p>
+                </div>
+
+            </div>
+
+            <!-- Formulaire de rappel -->
+            <div style="max-width: 800px; margin: 0 auto; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); padding: 3rem; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                <h3 style="font-family: 'Archivo', sans-serif; font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 0.5rem;">Un Conseiller Vous Rappelle</h3>
+                <p style="text-align: center; color: rgba(255,255,255,0.7); margin-bottom: 2.5rem; font-size: 1rem;">Gratuit et sans engagement • Réponse sous 2h en journée</p>
+                
+                <form id="contactForm" style="display: grid; gap: 1.5rem;" onsubmit="event.preventDefault(); sendEmail();">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.95rem;">Prénom *</label>
+                            <input type="text" id="prenom" required placeholder="Jean" style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 10px; color: white; font-family: 'DM Sans', sans-serif; font-size: 1rem;" onfocus="this.style.borderColor='#f97316'; this.style.background='rgba(255,255,255,0.15)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(255,255,255,0.1)'">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.95rem;">Nom *</label>
+                            <input type="text" id="nom" required placeholder="Dupont" style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 10px; color: white; font-family: 'DM Sans', sans-serif; font-size: 1rem;" onfocus="this.style.borderColor='#f97316'; this.style.background='rgba(255,255,255,0.15)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(255,255,255,0.1)'">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.95rem;">Téléphone * <span style="color: rgba(255,255,255,0.6); font-weight: 400; font-size: 0.85rem;">(pour vous rappeler)</span></label>
+                        <input type="tel" id="telephone" required placeholder="06 12 34 56 78" style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 10px; color: white; font-family: 'DM Sans', sans-serif; font-size: 1rem;" onfocus="this.style.borderColor='#f97316'; this.style.background='rgba(255,255,255,0.15)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(255,255,255,0.1)'">
+                    </div>
+
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.95rem;">Email <span style="color: rgba(255,255,255,0.6); font-weight: 400; font-size: 0.85rem;">(optionnel)</span></label>
+                        <input type="email" id="email" placeholder="votre@email.fr" style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 10px; color: white; font-family: 'DM Sans', sans-serif; font-size: 1rem;" onfocus="this.style.borderColor='#f97316'; this.style.background='rgba(255,255,255,0.15)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(255,255,255,0.1)'">
+                    </div>
+
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.95rem;">Type de projet *</label>
+                        <select id="projet" required style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 10px; color: white; font-family: 'DM Sans', sans-serif; font-size: 1rem;" onfocus="this.style.borderColor='#f97316'; this.style.background='rgba(255,255,255,0.15)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(255,255,255,0.1)'">
+                            <option value="" style="background: #1e293b;">Sélectionnez...</option>
+                            <option value="renovation" style="background: #1e293b;">Rénovation complète</option>
+                            <option value="cuisine" style="background: #1e293b;">Cuisine</option>
+                            <option value="sdb" style="background: #1e293b;">Salle de bain</option>
+                            <option value="extension" style="background: #1e293b;">Extension / Agrandissement</option>
+                            <option value="combles" style="background: #1e293b;">Aménagement combles</option>
+                            <option value="isolation" style="background: #1e293b;">Isolation</option>
+                            <option value="electricite" style="background: #1e293b;">Électricité</option>
+                            <option value="plomberie" style="background: #1e293b;">Plomberie</option>
+                            <option value="peinture" style="background: #1e293b;">Peinture</option>
+                            <option value="autre" style="background: #1e293b;">Autre</option>
+                        </select>
+                    </div>
+
+                    <div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.8rem; font-weight: 600; font-size: 0.95rem;">Jour souhaité pour le rappel *</label>
+                        <select id="jour" required style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 10px; color: white; font-family: 'DM Sans', sans-serif; font-size: 1rem;" onfocus="this.style.borderColor='#f97316'; this.style.background='rgba(255,255,255,0.15)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(255,255,255,0.1)'">
+                            <option value="" style="background: #1e293b;">Sélectionnez un jour...</option>
+                            <option value="aujourdhui" style="background: #1e293b;">🔴 Aujourd'hui (rappel prioritaire)</option>
+                            <option value="demain" style="background: #1e293b;">Demain</option>
+                            <option value="2jours" style="background: #1e293b;">Dans 2 jours</option>
+                            <option value="3jours" style="background: #1e293b;">Dans 3 jours</option>
+                            <option value="semaine" style="background: #1e293b;">Cette semaine</option>
+                            <option value="semaine-prochaine" style="background: #1e293b;">Semaine prochaine</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label style="display: block; margin-bottom: 0.8rem; font-weight: 600; font-size: 0.95rem;">Préférence horaire *</label>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                            <label style="background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); padding: 1.2rem; border-radius: 10px; cursor: pointer; text-align: center; transition: all 0.3s;" onmouseover="this.style.borderColor='#f97316'; this.style.background='rgba(255,255,255,0.15)'" onmouseout="if(!this.querySelector('input').checked) { this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(255,255,255,0.1)'; }">
+                                <input type="radio" name="horaire" id="matin" value="matin" required style="display: none;" onchange="this.parentElement.style.borderColor='#f97316'; this.parentElement.style.background='rgba(249, 115, 22, 0.15)'">
+                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">☀️</div>
+                                <div style="font-weight: 600; margin-bottom: 0.3rem;">Matin</div>
+                                <div style="font-size: 0.85rem; color: rgba(255,255,255,0.7);">9h - 12h</div>
+                            </label>
+                            
+                            <label style="background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); padding: 1.2rem; border-radius: 10px; cursor: pointer; text-align: center; transition: all 0.3s;" onmouseover="this.style.borderColor='#f97316'; this.style.background='rgba(255,255,255,0.15)'" onmouseout="if(!this.querySelector('input').checked) { this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(255,255,255,0.1)'; }">
+                                <input type="radio" name="horaire" id="aprem" value="aprem" style="display: none;" onchange="this.parentElement.style.borderColor='#f97316'; this.parentElement.style.background='rgba(249, 115, 22, 0.15)'">
+                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌤️</div>
+                                <div style="font-weight: 600; margin-bottom: 0.3rem;">Après-midi</div>
+                                <div style="font-size: 0.85rem; color: rgba(255,255,255,0.7);">14h - 18h</div>
+                            </label>
+                            
+                            <label style="background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); padding: 1.2rem; border-radius: 10px; cursor: pointer; text-align: center; transition: all 0.3s;" onmouseover="this.style.borderColor='#f97316'; this.style.background='rgba(255,255,255,0.15)'" onmouseout="if(!this.querySelector('input').checked) { this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(255,255,255,0.1)'; }">
+                                <input type="radio" name="horaire" id="soir" value="soir" style="display: none;" onchange="this.parentElement.style.borderColor='#f97316'; this.parentElement.style.background='rgba(249, 115, 22, 0.15)'">
+                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌙</div>
+                                <div style="font-weight: 600; margin-bottom: 0.3rem;">Soir</div>
+                                <div style="font-size: 0.85rem; color: rgba(255,255,255,0.7);">18h - 20h</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.95rem;">Message <span style="color: rgba(255,255,255,0.6); font-weight: 400; font-size: 0.85rem;">(optionnel)</span></label>
+                        <textarea id="message" placeholder="Précisez votre projet en quelques mots..." style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 10px; color: white; font-family: 'DM Sans', sans-serif; font-size: 1rem; resize: vertical; min-height: 100px;" onfocus="this.style.borderColor='#f97316'; this.style.background='rgba(255,255,255,0.15)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(255,255,255,0.1)'"></textarea>
+                    </div>
+
+                    <button type="submit" style="background: linear-gradient(135deg, #f97316 0%, #fb923c 100%); color: white; padding: 1.3rem 2rem; border: none; border-radius: 10px; font-size: 1.15rem; font-weight: 700; cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif; box-shadow: 0 8px 24px rgba(249, 115, 22, 0.4); width: 100%;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 32px rgba(249, 115, 22, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 24px rgba(249, 115, 22, 0.4)'">
+                        ✓ Programmer mon rappel
+                    </button>
+                </form>
+
+                <div style="display: flex; align-items: center; justify-content: center; gap: 2rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <div style="text-align: center;">
+                        <div style="color: #fb923c; font-size: 1.8rem; font-weight: 900; font-family: 'Archivo', sans-serif;">< 2h</div>
+                        <div style="color: rgba(255,255,255,0.7); font-size: 0.85rem;">Temps de réponse</div>
+                    </div>
+                    <div style="width: 1px; height: 40px; background: rgba(255,255,255,0.2);"></div>
+                    <div style="text-align: center;">
+                        <div style="color: #fb923c; font-size: 1.8rem; font-weight: 900; font-family: 'Archivo', sans-serif;">100%</div>
+                        <div style="color: rgba(255,255,255,0.7); font-size: 0.85rem;">Gratuit</div>
+                    </div>
+                    <div style="width: 1px; height: 40px; background: rgba(255,255,255,0.2);"></div>
+                    <div style="text-align: center;">
+                        <div style="color: #fb923c; font-size: 1.8rem; font-weight: 900; font-family: 'Archivo', sans-serif;">0</div>
+                        <div style="color: rgba(255,255,255,0.7); font-size: 0.85rem;">Engagement</div>
+                    </div>
+                </div>
+
+                <p style="text-align: center; margin-top: 1.5rem; color: rgba(255,255,255,0.5); font-size: 0.85rem;">
+                    🔒 Vos données sont protégées et ne seront jamais partagées
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 TravauxPro 365 - À Vos Côtés 365 Jours par An. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // Filtres de catégories
+        const filterButtons = document.querySelectorAll('.filter-btn[data-category]');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.getAttribute('data-category');
+                
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Filter projects
+                projectCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Tri par prix
+        function sortByPrice(order) {
+            const projectsGrid = document.querySelector('.projects-grid');
+            const cardsArray = Array.from(projectCards);
+            
+            cardsArray.sort((a, b) => {
+                const priceA = parseInt(a.getAttribute('data-price'));
+                const priceB = parseInt(b.getAttribute('data-price'));
+                
+                if (order === 'asc') {
+                    return priceA - priceB;
+                } else {
+                    return priceB - priceA;
+                }
+            });
+            
+            // Re-append in sorted order
+            cardsArray.forEach(card => projectsGrid.appendChild(card));
+        }
+
+        // Carousel d'images pour chaque projet
+        projectCards.forEach(card => {
+            const images = card.querySelectorAll('.project-images img');
+            const dots = card.querySelectorAll('.nav-dot');
+            const label = card.querySelector('.before-after-label');
+            let currentIndex = 0;
+
+            // Auto-advance carousel
+            let autoAdvance = setInterval(() => {
+                advanceImage();
+            }, 3000);
+
+            // Click on dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    clearInterval(autoAdvance);
+                    setActiveImage(index);
+                    autoAdvance = setInterval(() => advanceImage(), 3000);
+                });
+            });
+
+            function advanceImage() {
+                const nextIndex = (currentIndex + 1) % images.length;
+                setActiveImage(nextIndex);
+            }
+
+            function setActiveImage(index) {
+                images[currentIndex].classList.remove('active');
+                dots[currentIndex].classList.remove('active');
+                
+                currentIndex = index;
+                
+                images[currentIndex].classList.add('active');
+                dots[currentIndex].classList.add('active');
+                
+                // Update AVANT/APRÈS label
+                if (label) {
+                    const currentImageLabel = images[currentIndex].getAttribute('data-label');
+                    if (currentImageLabel === 'avant') {
+                        label.textContent = 'AVANT';
+                        label.classList.remove('after-label');
+                        label.classList.add('before-label');
+                    } else if (currentImageLabel === 'apres') {
+                        label.textContent = 'APRÈS';
+                        label.classList.remove('before-label');
+                        label.classList.add('after-label');
+                    }
+                }
+            }
+
+            // Pause on hover
+            card.addEventListener('mouseenter', () => {
+                clearInterval(autoAdvance);
+            });
+
+            card.addEventListener('mouseleave', () => {
+                autoAdvance = setInterval(() => advanceImage(), 3000);
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Function to send email via mailto
+        function sendEmail() {
+            // Récupérer les valeurs du formulaire
+            const prenom = document.getElementById('prenom').value;
+            const nom = document.getElementById('nom').value;
+            const telephone = document.getElementById('telephone').value;
+            const email = document.getElementById('email').value || 'Non renseigné';
+            const projet = document.getElementById('projet').value;
+            const jour = document.getElementById('jour').value;
+            
+            // Récupérer la préférence horaire (radio buttons)
+            let horaire = '';
+            if (document.getElementById('matin').checked) horaire = 'Matin (9h-12h)';
+            else if (document.getElementById('aprem').checked) horaire = 'Après-midi (14h-18h)';
+            else if (document.getElementById('soir').checked) horaire = 'Soir (18h-20h)';
+            
+            const message = document.getElementById('message').value || 'Aucun message supplémentaire';
+
+            // Traduire les valeurs pour l'email
+            const projetLabels = {
+                'renovation': 'Rénovation complète',
+                'cuisine': 'Cuisine',
+                'sdb': 'Salle de bain',
+                'extension': 'Extension / Agrandissement',
+                'combles': 'Aménagement combles',
+                'isolation': 'Isolation',
+                'electricite': 'Électricité',
+                'plomberie': 'Plomberie',
+                'peinture': 'Peinture',
+                'autre': 'Autre'
+            };
+
+            const jourLabels = {
+                'aujourdhui': '🔴 Aujourd\'hui (rappel prioritaire)',
+                'demain': 'Demain',
+                '2jours': 'Dans 2 jours',
+                '3jours': 'Dans 3 jours',
+                'semaine': 'Cette semaine',
+                'semaine-prochaine': 'Semaine prochaine'
+            };
+
+            // Construire le corps de l'email
+            const subject = `🔔 Nouveau Contact : ${prenom} ${nom} - ${projetLabels[projet]}`;
+            const body = `
+NOUVELLE DEMANDE DE CONTACT - TRAVAUXPRO 365
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 INFORMATIONS CLIENT
+────────────────────────────
+Nom complet : ${prenom} ${nom}
+Téléphone : ${telephone}
+Email : ${email}
+
+🏠 PROJET
+────────────────────────────
+Type : ${projetLabels[projet]}
+
+📅 RAPPEL SOUHAITÉ
+────────────────────────────
+Jour : ${jourLabels[jour]}
+Horaire : ${horaire}
+
+💬 MESSAGE
+────────────────────────────
+${message}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ Action requise : Rappeler le client au créneau choisi
+            `.trim();
+
+            // Créer le lien mailto
+            const mailtoLink = `mailto:ylabriti@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // Ouvrir le client email
+            window.location.href = mailtoLink;
+            
+            // Afficher un message de confirmation
+            setTimeout(() => {
+                alert('✅ Parfait ! Votre demande va être envoyée.\n\nUn conseiller vous rappellera au créneau choisi.\n\nMerci de votre confiance ! 🙏');
+                // Réinitialiser le formulaire
+                document.getElementById('contactForm').reset();
+            }, 500);
+        }
+    </script>
+</body>
+</html>
